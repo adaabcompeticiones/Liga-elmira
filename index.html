@@ -203,6 +203,7 @@ const JER=[
 [["Rota Basketball",64,74],["Club Nazaret",57,63],["ADD Asuncion",42,48]].forEach(([l,a,b])=>{const m=JER.find(x=>x.j===3&&x.l===l);if(m){m.hs=a;m.as=b}});
 [["Club Nazaret","17:00"],["Rota Warriors","19:00"],["AD Marianistas","19:00"]].forEach(([l,h])=>{const m=JER.find(x=>x.j===4&&x.l===l);if(m)m.hora=h});
 [["Club Nazaret",51,78],["Rota Warriors",81,76],["AD Marianistas",41,60]].forEach(([l,a,b])=>{const m=JER.find(x=>x.j===4&&x.l===l);if(m){m.hs=a;m.as=b}});
+[["Rota Basketball","17:00"],["Rota Warriors","19:00"],["Los Berenjenas","19:00"]].forEach(([l,h])=>{const m=JER.find(x=>x.j===5&&x.l===l);if(m)m.hora=h});
 const FB=["2026-11-29", "2026-12-13", "2026-12-20", "2027-01-10", "2027-01-17", "2027-01-24", "2027-01-31", "2027-02-21", "2027-03-07", "2027-03-14", "2027-04-04", "2027-04-11", "2027-04-18", "2027-04-25"];
 const BAH=[
 [1,"EDM Benalup - Casas Viejas","CB Azor Chiclana"],[1,"CB Livendo","Los Hombres de Grosso"],[1,"CB Baraka","CB Ciudad de Cádiz"],
@@ -222,6 +223,7 @@ const BAH=[
 ].map(([j,l,v])=>({j,fecha:FB[j-1],l,v,hs:null,as:null,lugar:"Pabellón El Parque"}));
 [["EDM Benalup - Casas Viejas","18:00"],["CB Livendo","18:00"],["CB Baraka","19:30"]].forEach(([l,h])=>{const m=BAH.find(x=>x.j===1&&x.l===l);if(m)m.hora=h});
 [["EDM Benalup - Casas Viejas",39,51],["CB Livendo",53,58],["CB Baraka",69,48]].forEach(([l,a,b])=>{const m=BAH.find(x=>x.j===1&&x.l===l);if(m){m.hs=a;m.as=b}});
+[["CB Ciudad de Cádiz","18:00"],["Los Hombres de Grosso","18:00"],["CB Azor Chiclana","19:30"]].forEach(([l,h])=>{const m=BAH.find(x=>x.j===2&&x.l===l);if(m)m.hora=h});
 const AV="¡Muy pronto! Próximamente: calendario y clasificación.";
 const LIGAS=[
  {nombre:"LBAM Bahía de Cádiz",id:"lbam-bahia",lg:"lbam",final:4,col:["ayf","acd","u4","dipu"],equipos:["CB Azor Chiclana","EDM Benalup - Casas Viejas","CB Livendo","Los Hombres de Grosso","CB Ciudad de Cádiz","CB Senior Togasur","CB Baraka"],partidos:BAH},
