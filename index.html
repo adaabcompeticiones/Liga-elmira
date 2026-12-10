@@ -204,6 +204,7 @@ const JER=[
 [["Club Nazaret","17:00"],["Rota Warriors","19:00"],["AD Marianistas","19:00"]].forEach(([l,h])=>{const m=JER.find(x=>x.j===4&&x.l===l);if(m)m.hora=h});
 [["Club Nazaret",51,78],["Rota Warriors",81,76],["AD Marianistas",41,60]].forEach(([l,a,b])=>{const m=JER.find(x=>x.j===4&&x.l===l);if(m){m.hs=a;m.as=b}});
 [["Rota Basketball","17:00"],["Rota Warriors","19:00"],["Los Berenjenas","19:00"]].forEach(([l,h])=>{const m=JER.find(x=>x.j===5&&x.l===l);if(m)m.hora=h});
+{const m=JER.find(x=>x.j===5&&x.l==="Rota Warriors");if(m){m.ap=true;delete m.hora}}
 const FB=["2026-11-29", "2026-12-13", "2027-01-10", "2027-01-17", "2027-01-24", "2027-01-31", "2027-02-21", "2027-03-07", "2027-03-14", "2027-04-04", "2027-04-11", "2027-04-18", "2027-04-25", "2027-05-09"];
 const BAH=[
 [1,"EDM Benalup - Casas Viejas","CB Azor Chiclana"],[1,"CB Livendo","Los Hombres de Grosso"],[1,"CB Baraka","CB Ciudad de Cádiz"],
@@ -234,7 +235,7 @@ const $=id=>document.getElementById(id);
 let li=null,vista="clas",jc=null,pg=null,rol="arbitrar",bk=null;
 const played=m=>m.hs!==null&&m.as!==null;
 const fmt=d=>d?new Date(d+"T12:00:00").toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"}):"";
-const info=m=>{const t=[fmt(m.fecha)+(m.hora?" \u00b7 "+m.hora:""),m.lugar||"",m.ht?"Horario por definir":"",m.ap?"Aplazado":"",m.np?"No presentado: "+(m.hs>m.as?m.v:m.l):""].filter(Boolean).join(" · ");return t?`<div class="d">${t}</div>`:""};
+const info=m=>{if(m.ap)return `<div class="d">Aplazado · fecha por definir</div>`;const t=[fmt(m.fecha)+(m.hora?" \u00b7 "+m.hora:""),m.lugar||"",m.ht?"Horario por definir":"",m.ap?"Aplazado":"",m.np?"No presentado: "+(m.hs>m.as?m.v:m.l):""].filter(Boolean).join(" · ");return t?`<div class="d">${t}</div>`:""};
 const rest=(L,ms)=>{const r=L.equipos.filter(e=>!ms.some(m=>m.l===e||m.v===e));return r.length?`<div class="rest">Descansa: ${r.join(", ")}</div>`:""};
 
 function clasif(L){
@@ -347,7 +348,7 @@ const SF='font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif"
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let _m;function tw(t,s,b){_m=_m||document.createElement("canvas").getContext("2d");_m.font=`${b?"700 ":""}${s}px -apple-system,Helvetica,Arial,sans-serif`;return _m.measureText(t).width}
 function fit(t,s,b,m){t=String(t);if(tw(t,s,b)<=m)return t;while(t.length>1&&tw(t+"…",s,b)>m)t=t.slice(0,-1);return t.trimEnd()+"…"}
-const infoTxt=m=>[fmt(m.fecha)+(m.hora?" · "+m.hora:""),m.lugar||"",m.ht?"Horario por definir":"",m.ap?"Aplazado":"",m.np?"No presentado: "+(m.hs>m.as?m.v:m.l):""].filter(Boolean).join(" · ");
+const infoTxt=m=>m.ap?"Aplazado · fecha por definir":[fmt(m.fecha)+(m.hora?" · "+m.hora:""),m.lugar||"",m.ht?"Horario por definir":"",m.ap?"Aplazado":"",m.np?"No presentado: "+(m.hs>m.as?m.v:m.l):""].filter(Boolean).join(" · ");
 const ICO='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 14v5h14v-5"/></svg>';
 async function tarjeta(kind,L,j){
  const W=1080,P=48,sp=L.sp||["elmira"],col=L.col||[],keys=["adaab",...sp,...col],I={};
