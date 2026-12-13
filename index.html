@@ -205,6 +205,7 @@ const JER=[
 [["Club Nazaret",51,78],["Rota Warriors",81,76],["AD Marianistas",41,60]].forEach(([l,a,b])=>{const m=JER.find(x=>x.j===4&&x.l===l);if(m){m.hs=a;m.as=b}});
 [["Rota Basketball","17:00"],["Rota Warriors","19:00"],["Los Berenjenas","19:00"]].forEach(([l,h])=>{const m=JER.find(x=>x.j===5&&x.l===l);if(m)m.hora=h});
 {const m=JER.find(x=>x.j===5&&x.l==="Rota Warriors");if(m){m.ap=true;delete m.hora}}
+[["Rota Basketball",61,59],["Los Berenjenas",63,45]].forEach(([l,a,b])=>{const m=JER.find(x=>x.j===5&&x.l===l);if(m){m.hs=a;m.as=b}});
 const FB=["2026-11-29", "2026-12-13", "2027-01-10", "2027-01-17", "2027-01-24", "2027-01-31", "2027-02-21", "2027-03-07", "2027-03-14", "2027-04-04", "2027-04-11", "2027-04-18", "2027-04-25", "2027-05-09"];
 const BAH=[
 [1,"EDM Benalup - Casas Viejas","CB Azor Chiclana"],[1,"CB Livendo","Los Hombres de Grosso"],[1,"CB Baraka","CB Ciudad de Cádiz"],
@@ -225,6 +226,7 @@ const BAH=[
 [["EDM Benalup - Casas Viejas","18:00"],["CB Livendo","18:00"],["CB Baraka","19:30"]].forEach(([l,h])=>{const m=BAH.find(x=>x.j===1&&x.l===l);if(m)m.hora=h});
 [["EDM Benalup - Casas Viejas",39,51],["CB Livendo",53,58],["CB Baraka",69,48]].forEach(([l,a,b])=>{const m=BAH.find(x=>x.j===1&&x.l===l);if(m){m.hs=a;m.as=b}});
 [["CB Ciudad de Cádiz","17:00"],["Los Hombres de Grosso","18:30"],["CB Azor Chiclana","20:00"]].forEach(([l,h])=>{const m=BAH.find(x=>x.j===2&&x.l===l);if(m){m.hora=h;m.lugar="Pabellón Bahía Sur"}});
+[["CB Ciudad de Cádiz",32,57],["Los Hombres de Grosso",63,83],["CB Azor Chiclana",47,61]].forEach(([l,a,b])=>{const m=BAH.find(x=>x.j===2&&x.l===l);if(m){m.hs=a;m.as=b}});
 const AV="¡Muy pronto! Próximamente: calendario y clasificación.";
 const LIGAS=[
  {nombre:"LBAM Bahía de Cádiz",id:"lbam-bahia",lg:"lbam",final:4,col:["ayf","acd","u4","dipu"],equipos:["CB Azor Chiclana","EDM Benalup - Casas Viejas","CB Livendo","Los Hombres de Grosso","CB Ciudad de Cádiz","CB Senior Togasur","CB Baraka"],partidos:BAH},
@@ -266,7 +268,7 @@ function vPart(L,jugados){
  const por={};lista.forEach(m=>(por[m.j]=por[m.j]||[]).push(m));
  return Object.keys(por).sort((a,b)=>jugados?b-a:a-b).map(j=>`<h2 class="jh">Jornada ${j}<button class="shb" data-sh="${jugados?"res":"cal"}" data-j="${j}">${ICO}Compartir</button></h2><div class="card">${por[j].map(m=>{
   const gl=played(m)&&m.hs>m.as,gv=played(m)&&m.as>m.hs;
-  return `<div class="m"><div class="h ${gl?"w":""}">${m.l}</div><div class="sc ${played(m)?"":"p"}">${played(m)?m.hs+" – "+m.as:"vs"}</div><div class="${gv?"w":""}">${m.v}</div>${info(m)}</div>`}).join("")}</div>${rest(L,por[j])}`).join("");
+  return `<div class="m"><div class="h ${gl?"w":""}">${m.l}</div><div class="sc ${played(m)?"":"p"}">${played(m)?m.hs+" – "+m.as:"vs"}</div><div class="${gv?"w":""}">${m.v}</div>${info(m)}</div>`}).join("")}</div>${rest(L,L.partidos.filter(x=>x.j===+j))}`).join("");
 }
 function vCap(L){
  const js=[...new Set(L.partidos.map(m=>m.j))].sort((a,b)=>a-b);
